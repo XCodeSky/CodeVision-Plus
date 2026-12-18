@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeVision Plus</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m3-4h10"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v4M3 19l3-8h16l-3 8z"/></symbol>
+    <symbol id="pages" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H5a2 2 0 0 0-2 2v11h2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+  </svg>
+  <header>
+    <img alt="" src="icons/48.png" width="32" height="32">
+    <h1>CodeVision <span>Plus</span></h1>
+    <span class="local"><svg><use href="#lock"/></svg><span data-t="privacy"></span></span>
+    <button id="openFile"><svg><use href="#open"/></svg><span data-t="open"></span></button>
+    <input type="file" id="file" accept="image/png,image/jpeg" hidden>
+    <button id="lang" lang="zh-CN">中文</button>
+  </header>
+  <main>
+    <section class="source">
+      <div class="toolbar">
+        <h2 data-t="source"></h2>
+        <span id="size"></span>
+        <button id="zoom" disabled>100%</button>
+        <button id="full" disabled><svg><use href="#scan"/></svg><span data-t="full"></span></button>
+      </div>
+      <div id="viewer">
+        <div id="frame" hidden>
+          <img id="shot" alt="" draggable="false">
+          <div id="selection" hidden></div>
+        </div>
+        <div id="empty" data-t="empty"></div>
+      </div>
+      <div class="caption" data-t="tip"></div>
+    </section>
+    <section class="output">
+      <div class="toolbar"><h2 data-t="result"></h2><span id="type"></span></div>
+      <div class="options">
+        <label for="mode" data-t="mode"></label>
+        <select id="mode">
+          <option value="auto" data-t="auto"></option>
+          <option value="code" data-t="code"></option>
+          <option value="text" data-t="text"></option>
+          <option value="printed" data-t="printed"></option>
+          <option value="handwritten" data-t="handwritten"></option>
+          <option value="grid" data-t="grid"></option>
+        </select>
+        <select id="cells" hidden></select>
+        <button id="retryRead" disabled><svg><use href="#retry"/></svg><span class="sr" data-t="again"></span></button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      <div class="foot">
+        <span id="count"></span>
+        <button id="copy" disabled><svg><use href="#pages"/></svg><span data-t="copy"></span><kbd>Ctrl ↵</kbd></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

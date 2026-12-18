@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "CodeVision Plus",
+  "description": "Read code, text and handwriting in a tab screenshot using the local CodeVision Plus engine.",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+TnzVCm0gK+mpTSmqSJel5YRATbcj4glAdJAZDr6tx8CNqbHJVFhH2Wr7coGrI98bhI+eunTnX2dhSQnPNY7GmYvsmkRHIa3a1umHWx/vZd77xpEKRc35e6NCrdgEBM78S9okvA79I45O9Fg1mxUxfAhNaoOcBSEHFa3mtx1ldHz5nGkHaLVxxizsBifpzutSr4JVPNXSwnTkr3mllTRBbJobRRvu2s9SN2jzun6BEPWNO5OirXU5QVuN8dAx9AzO7fU5X5AHMDAgm7cghinVoSuvffJyJkSdq5wnPqLee+aNjm5HG8CY7sv/i8rtr3cHU0LlyVZJe0v22AOPtGqwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "capture.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_title": "CodeVision Plus · Capture and read"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+7"
+      }
+    },
+    "select-region": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+8"
+      },
+      "description": "Capture and select an area before recognition"
+    }
+  }
+}
